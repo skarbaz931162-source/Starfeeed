@@ -1,0 +1,349 @@
+<!-- StarFeed Ultimate 3-in-1 Social App -->
+<div class="starfeed-app-container">
+    
+    <!-- ऐप का प्रीमियम ग्लोइंग हेडर -->
+    <div class="sf-app-header">
+        <div class="sf-logo"><span class="sf-star-icon">⭐</span> StarFeed</div>
+        <div class="sf-quick-sub">
+            <span class="badge-free">FREE</span> 
+            <a href="https://t.me/YOUR_TELEGRAM_CHANNEL" target="_blank">Telegram</a> | 
+            <a href="https://instagram.com/YOUR_INSTAGRAM_ID" target="_blank">Instagram</a>
+        </div>
+    </div>
+
+    <!-- ================= SECTION 1: HOME FEED ================= -->
+    <div id="feedSection" class="app-section active">
+        <!-- नया पोस्ट बनाने का बॉक्स -->
+        <div class="mp-create-post-box">
+            <h3>🚀 Create Public Post</h3>
+            <div class="mp-input-group">
+                <input type="text" id="postUserName" placeholder="Your Name/Handle...">
+                <textarea id="postCaption" placeholder="What's happening? (Cricket, Free Fire, Updates...)" rows="2"></textarea>
+                <input type="text" id="postMediaUrl" placeholder="Paste Image URL here...">
+            </div>
+            <button class="mp-publish-btn" onclick="createNewPost()">Publish to StarFeed ⚡</button>
+        </div>
+
+        <!-- स्क्रॉलिंग फीड एरिया -->
+        <div class="mp-feed-scroll" id="mainFeedContainer">
+            <!-- सैंपल पोस्ट -->
+            <div class="mp-post-card">
+                <div class="mp-post-user">
+                    <div class="mp-user-info">
+                        <div class="mp-user-pic" style="background-image: url('https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=100');"></div>
+                        <div>
+                            <span class="mp-name">@freefire_king</span>
+                            <span class="mp-time">Just Now</span>
+                        </div>
+                    </div>
+                    <div class="mp-star-rating-display">⭐⭐⭐⭐⭐</div>
+                </div>
+                <div class="mp-post-media">
+                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=600">
+                </div>
+                <div class="mp-post-actions">
+                    <button class="mp-act-btn" onclick="likePost(this)">❤️ <span class="l-count">145</span></button>
+                    <div class="mp-rate-action">
+                        <span>Rate: </span>
+                        <select onchange="ratePost(this)">
+                            <option value="5">⭐⭐⭐⭐⭐</option>
+                            <option value="4">⭐⭐⭐⭐</option>
+                            <option value="3">⭐⭐⭐</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mp-caption">
+                    <p><strong>@freefire_king</strong> ग्रैंडमास्टर पुश लाइव! ऊपर दिए टेलीग्राम को सब्सक्राइब करो भाई लोग! 🎮🔥</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= SECTION 2: CHATS ================= -->
+    <div id="chatSection" class="app-section">
+        <div class="chat-wrapper">
+            <h3>💬 StarFeed Global Chat Room</h3>
+            <div class="chat-messages-box" id="chatBox">
+                <p class="chat-msg"><span>@arbaaz_khan:</span> भाई लोग आज का मैच कौन जीत रहा है? 🏏</p>
+                <p class="chat-msg"><span>@gamer_pro:</span> फ्री फायर टूर्नामेंट शाम को 7 बजे है, रेडी रहना! 🎮</p>
+            </div>
+            <div class="chat-input-group">
+                <input type="text" id="chatInput" placeholder="Type a message to community..." onkeypress="sendGlobalMessage(event)">
+                <button onclick="sendGlobalMessage({key: 'Enter'})">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= SECTION 3: LOGIN & PROFILE ================= -->
+    <div id="profileSection" class="app-section">
+        <!-- लॉगिन फॉर्म (अगर लॉग्ड इन नहीं है) -->
+        <div class="login-card" id="loginBox">
+            <h3>🔑 Member Login</h3>
+            <p style="font-size: 12px; color: #9ca3af; margin-bottom: 15px;">Enter details to unlock your StarFeed Profile.</p>
+            <input type="text" id="loginName" placeholder="Enter Your Username (e.g. arbaaz_pro)">
+            <input type="text" id="loginAvatar" placeholder="Avatar Image URL (Optional)">
+            <button class="login-submit-btn" onclick="handleLogin()">Login / Sign Up 🚀</button>
+        </div>
+
+        <!-- यूजर प्रोफाइल कार्ड (लॉगिन के बाद दिखेगा) -->
+        <div class="user-profile-card hidden" id="profileBox">
+            <div class="profile-cover"></div>
+            <div class="profile-avatar-wrapper">
+                <div class="user-main-avatar" id="userProfPic"></div>
+            </div>
+            <h2 id="userProfName">@YourName</h2>
+            <p class="user-status">⚡ Verified StarFeed Creator</p>
+            
+            <div class="profile-stats">
+                <div class="stat-item"><strong>5</strong><br>Posts</div>
+                <div class="stat-item"><strong>1.2k</strong><br>Stars</div>
+                <div class="stat-item"><strong>980</strong><br>Followers</div>
+            </div>
+            <button class="logout-btn" onclick="handleLogout()">Logout</button>
+        </div>
+    </div>
+
+    <!-- ================= PREMIUM BOTTOM NAVIGATION (Instagram Style) ================= -->
+    <div class="bottom-nav-bar">
+        <div class="nav-item active" onclick="switchTab('feedSection', this)">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-text">Home</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('chatSection', this)">
+            <span class="nav-icon">💬</span>
+            <span class="nav-text">Chats</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('profileSection', this)">
+            <span class="nav-icon">👤</span>
+            <span class="nav-text">Profile</span>
+        </div>
+    </div>
+
+</div>
+
+<style>
+    /* ओवरऑल ऐप कंटेनर - डार्क नियॉन फैशनेबल लुक */
+    .starfeed-app-container {
+        background: #090d12;
+        border: 1px solid #1f2937;
+        border-radius: 28px;
+        max-width: 480px;
+        height: 750px;
+        margin: 20px auto;
+        font-family: system-ui, -apple-system, sans-serif;
+        color: #ffffff;
+        box-shadow: 0 30px 70px rgba(0,0,0,0.6);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        position: relative;
+    }
+
+    /* हेडर */
+    .sf-app-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 20px;
+        background: #111827;
+        border-bottom: 1px solid #1f2937;
+    }
+    .sf-logo { font-size: 22px; font-weight: 900; letter-spacing: 0.5px; text-transform: uppercase; }
+    .sf-quick-sub { font-size: 11px; }
+    .sf-quick-sub a { color: #ff9900; text-decoration: none; font-weight: 700; margin-left: 5px; }
+    .badge-free { background: #ef4444; color: white; padding: 2px 5px; border-radius: 4px; font-size: 9px; font-weight: bold; }
+
+    /* सेक्शन्स कंट्रोल */
+    .app-section { display: none; flex-direction: column; flex: 1; overflow-y: auto; padding: 15px; padding-bottom: 80px; }
+    .app-section.active { display: flex; }
+    .hidden { display: none !important; }
+
+    /* फीड स्क्रॉल और पोस्ट डिज़ाइन */
+    .mp-create-post-box { background: #111827; border: 1px solid #1f2937; border-radius: 16px; padding: 15px; margin-bottom: 15px; }
+    .mp-create-post-box h3 { margin: 0 0 10px 0; font-size: 13px; color: #ff9900; }
+    .mp-input-group input, .mp-input-group textarea { width: 100%; background: #1f2937; border: 1px solid #374151; border-radius: 6px; color: white; padding: 8px; font-size: 12px; margin-bottom: 8px; outline: none; box-sizing: border-box; }
+    .mp-publish-btn { width: 100%; background: linear-gradient(90deg, #ff9900, #ff3b30); border: none; color: white; padding: 10px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 12px; }
+    
+    .mp-feed-scroll { display: flex; flex-direction: column; gap: 15px; }
+    .mp-post-card { background: #111827; border: 1px solid #1f2937; border-radius: 16px; overflow: hidden; }
+    .mp-post-user { display: flex; justify-content: space-between; align-items: center; padding: 10px; }
+    .mp-user-info { display: flex; align-items: center; gap: 8px; }
+    .mp-user-pic { width: 32px; height: 32px; border-radius: 50%; background-size: cover; background-color: #374151; }
+    .mp-name { font-weight: 700; font-size: 12px; display: block; }
+    .mp-time { font-size: 10px; color: #9ca3af; }
+    .mp-star-rating-display { color: #ff9900; font-size: 12px; }
+    .mp-post-media img { width: 100%; max-height: 280px; object-fit: cover; }
+    .mp-post-actions { display: flex; justify-content: space-between; padding: 10px; border-bottom: 1px solid #1f2937; }
+    .mp-act-btn { background: none; border: none; color: white; font-size: 15px; cursor: pointer; }
+    .mp-rate-action { font-size: 11px; color: #9ca3af; }
+    .mp-rate-action select { background: #1f2937; color: white; border: 1px solid #374151; border-radius: 4px; padding: 2px; }
+    .mp-caption { padding: 10px; font-size: 12px; }
+
+    /* चैट रूम डिज़ाइन */
+    .chat-wrapper { background: #111827; border: 1px solid #1f2937; border-radius: 16px; padding: 15px; display: flex; flex-direction: column; height: 100%; box-sizing: border-box; }
+    .chat-wrapper h3 { margin: 0 0 12px 0; font-size: 14px; color: #ff9900; }
+    .chat-messages-box { flex: 1; background: #0f141c; border-radius: 8px; padding: 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; min-height: 400px; max-height: 440px; }
+    .chat-msg { margin: 0; font-size: 12px; background: #1f2937; padding: 8px 12px; border-radius: 8px; width: fit-content; max-width: 85%; }
+    .chat-msg span { color: #ff9900; font-weight: 700; margin-right: 5px; }
+    .chat-input-group { display: flex; gap: 8px; margin-top: 10px; }
+    .chat-input-group input { flex: 1; background: #1f2937; border: 1px solid #374151; border-radius: 6px; color: white; padding: 10px; font-size: 12px; outline: none; }
+    .chat-input-group button { background: #ff9900; border: none; color: white; padding: 0 15px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+
+    /* लॉगिन और प्रोफाइल डिज़ाइन */
+    .login-card { background: #111827; border: 1px solid #1f2937; border-radius: 16px; padding: 25px; text-align: center; margin-top: 40px; }
+    .login-card h3 { color: #ff9900; margin: 0 0 10px 0; }
+    .login-card input { width: 100%; background: #1f2937; border: 1px solid #374151; border-radius: 8px; color: white; padding: 12px; font-size: 13px; margin-bottom: 12px; outline: none; box-sizing: border-box; }
+    .login-submit-btn { width: 100%; background: linear-gradient(90deg, #ff9900, #ff3b30); border: none; color: white; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+    
+    .user-profile-card { background: #111827; border: 1px solid #1f2937; border-radius: 20px; overflow: hidden; text-align: center; position: relative; padding-bottom: 20px; }
+    .profile-cover { height: 100px; background: linear-gradient(45deg, #ff9900, #ff3b30); }
+    .profile-avatar-wrapper { position: relative; margin-top: -50px; display: flex; justify-content: center; }
+    .user-main-avatar { width: 90px; height: 90px; border-radius: 50%; border: 4px solid #111827; background-size: cover; background-position: center; background-color: #374151; }
+    .user-profile-card h2 { margin: 10px 0 2px 0; font-size: 18px; color: white; }
+    .user-status { font-size: 11px; color: #ff9900; margin: 0 0 15px 0; font-weight: 600; }
+    .profile-stats { display: flex; justify-content: space-around; border-top: 1px solid #1f2937; border-bottom: 1px solid #1f2937; padding: 12px 0; margin-bottom: 15px; }
+    .stat-item { font-size: 12px; color: #9ca3af; line-height: 1.4; }
+    .stat-item strong { color: white; font-size: 14px; }
+    .logout-btn { background: #ef4444; border: none; color: white; padding: 8px 20px; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer; }
+
+    /* इंस्टाग्राम स्टाइल बॉटम नेविगेशन बार */
+    .bottom-nav-bar {
+        position: absolute;
+        bottom: 0; left: 0; width: 100%;
+        background: #111827;
+        border-top: 1px solid #1f2937;
+        display: flex;
+        justify-content: space-around;
+        padding: 10px 0;
+        box-sizing: border-box;
+        z-index: 10;
+    }
+    .nav-item { display: flex; flex-direction: column; align-items: center; cursor: pointer; color: #9ca3af; transition: 0.2s; width: 60px; }
+    .nav-icon { font-size: 20px; }
+    .nav-text { font-size: 10px; margin-top: 2px; }
+    .nav-item.active { color: #ff9900; font-weight: bold; }
+</style>
+
+<script>
+    // ग्लोबल स्टेट (यूजर की लॉगिन डिटेल्स स्टोर करने के लिए)
+    let currentUser = null;
+
+    // 1. टैब/स्क्रीन बदलने की फंक्शनलिटी (Instagram Tabs)
+    function switchTab(sectionId, element) {
+        document.querySelectorAll('.app-section').forEach(sec => sec.classList.remove('active'));
+        document.getElementById(sectionId).classList.add('active');
+        
+        document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+        element.classList.add('active');
+    }
+
+    // 2. लॉगिन करने का लॉजिक (लॉगिन होते ही प्रोफाइल सेक्शन अपडेट हो जाएगा)
+    function handleLogin() {
+        const name = document.getElementById("loginName").value.trim();
+        let avatar = document.getElementById("loginAvatar").value.trim();
+
+        if(!name) {
+            alert("Please enter a username to Login!");
+            return;
+        }
+
+        if(!avatar) avatar = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100";
+
+        currentUser = { name: name.startsWith('@') ? name : '@' + name, avatar: avatar };
+
+        // प्रोफाइल UI अपडेट करें
+        document.getElementById("userProfName").innerText = currentUser.name;
+        document.getElementById("userProfPic").style.backgroundImage = `url('${currentUser.avatar}')`;
+        
+        // फीड पोस्ट फॉर्म में नाम ऑटो-फिल करें
+        document.getElementById("postUserName").value = currentUser.name;
+
+        // टॉगल बॉक्स देखें
+        document.getElementById("loginBox").classList.add("hidden");
+        document.getElementById("profileBox").classList.remove("hidden");
+    }
+
+    // Logout फंक्शन
+    function handleLogout() {
+        currentUser = null;
+        document.getElementById("loginName").value = "";
+        document.getElementById("loginBox").classList.remove("hidden");
+        document.getElementById("profileBox").classList.add("hidden");
+    }
+
+    // 3. लाइव पोस्ट क्रिएशन
+    function createNewPost() {
+        const nameInput = document.getElementById("postUserName").value.trim();
+        const captionInput = document.getElementById("postCaption").value.trim();
+        let mediaInput = document.getElementById("postMediaUrl").value.trim();
+
+        if (!nameInput || !captionInput) {
+            alert("Name and Caption are required to post!");
+            return;
+        }
+
+        if(!mediaInput) mediaInput = "https://images.unsplash.com/photo-1612287230202-1bf1d85d1bdf?auto=format&fit=crop&q=80&w=600";
+        const userAvatar = currentUser ? currentUser.avatar : "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&q=80&w=100";
+
+        const feed = document.getElementById("mainFeedContainer");
+        const newHtml = `
+            <div class="mp-post-card">
+                <div class="mp-post-user">
+                    <div class="mp-user-info">
+                        <div class="mp-user-pic" style="background-image: url('${userAvatar}');"></div>
+                        <div>
+                            <span class="mp-name">${nameInput}</span>
+                            <span class="mp-time">Just Now</span>
+                        </div>
+                    </div>
+                    <div class="mp-star-rating-display">⭐⭐⭐⭐⭐</div>
+                </div>
+                <div class="mp-post-media"><img src="${mediaInput}"></div>
+                <div class="mp-post-actions">
+                    <button class="mp-act-btn" onclick="likePost(this)">❤️ <span class="l-count">0</span></button>
+                    <div class="mp-rate-action"><span>Rate: </span><select onchange="ratePost(this)"><option value="5">⭐⭐⭐⭐⭐</option><option value="4">⭐⭐⭐⭐</option></select></div>
+                </div>
+                <div class="mp-caption"><p><strong>${nameInput}</strong> ${captionInput}</p></div>
+            </div>
+        `;
+        feed.insertAdjacentHTML('afterbegin', newHtml);
+        document.getElementById("postCaption").value = "";
+        document.getElementById("postMediaUrl").value = "";
+    }
+
+    // लाइक फंक्शन
+    function likePost(btn) {
+        const span = btn.querySelector('.l-count');
+        let count = parseInt(span.innerText);
+        if(btn.classList.contains('liked')) {
+            btn.classList.remove('liked'); btn.style.color = "white"; span.innerText = count - 1;
+        } else {
+            btn.classList.add('liked'); btn.style.color = "#ff3b30"; span.innerText = count + 1;
+        }
+    }
+
+    // स्टार रेटिंग
+    function ratePost(sel) {
+        const card = sel.closest('.mp-post-card');
+        const starDisp = card.querySelector('.mp-star-rating-display');
+        let str = ""; for(let i=0; i<sel.value; i++) { str += "⭐"; }
+        starDisp.innerText = str;
+    }
+
+    // 4. लाइव चैटिंग रूम फंक्शनलिटी
+    function sendGlobalMessage(e) {
+        const input = document.getElementById("chatInput");
+        if(e.key === 'Enter' && input.value.trim() !== "") {
+            const chatBox = document.getElementById("chatBox");
+            const senderName = currentUser ? currentUser.name : "@Visitor";
+            
+            const p = document.createElement("p");
+            p.className = "chat-msg";
+            p.innerHTML = `<span>${senderName}:</span> ${input.value}`;
+            chatBox.appendChild(p);
+            
+            chatBox.scrollTop = chatBox.scrollHeight;
+            input.value = "";
+        }
+    }
+</script>
